@@ -19,7 +19,7 @@
     ]
   },
   "dependencies": {
-    "@skyhive/hexo-next-charts": "^1.1.2",
+    "@skyhive/hexo-next-charts": "^1.1.4",
     "babel-preset-mobx": "^2.0.0",
     "hexo": "^8.1.2",
     "hexo-abbrlink": "^2.2.1",
