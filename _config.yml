@@ -202,7 +202,7 @@ theme: butterfly
 next_charts:
   echarts:
     # 自定义 ECharts CDN 地址
-    cdn: https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js
+    cdn: https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js
     # 自定义地图 CDN 回退地址
     map_cdn:
       world: https://cdn.jsdelivr.net/npm/echarts/map/js/world.js

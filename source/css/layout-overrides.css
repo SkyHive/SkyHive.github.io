@@ -10,3 +10,19 @@
         max-width: 80% !important;
     }
 }
+
+#page-header.full_page {
+    height: clamp(220px, 74vh, 520px);
+    background-attachment: scroll;
+}
+
+@media screen and (max-width: 768px) {
+    #page-header.full_page {
+        height: clamp(220px, 58vh, 380px);
+    }
+}
+
+#post #article-container {
+    max-width: 880px;
+    margin-inline: auto;
+}
