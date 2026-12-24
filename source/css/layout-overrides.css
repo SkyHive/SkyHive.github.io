@@ -1,3 +1,15 @@
+#aside-content .card-info .author-info-name::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: #cc8c38;
+    box-shadow: 0 0 5px #cc8c3866;
+}
+
 /* 覆盖默认的最大宽度 */
 .layout {
     max-width: 1400px !important;
@@ -25,4 +37,202 @@
 #post #article-container {
     max-width: 880px;
     margin-inline: auto;
+}
+
+/* Keep the heading readable throughout its entrance. */
+#page-header.full_page :is(#site-title, #site-subtitle) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #page-header.full_page :is(#site-title, #site-subtitle) {
+        animation: skyhive-rise 350ms ease-out;
+    }
+}
+
+@keyframes skyhive-rise {
+    from { transform: translateY(6px); opacity: .84; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    #page-header.full_page #site-info::before,
+    #page-header.full_page #site-info::after {
+        content: "";
+        position: absolute;
+        top: -2em;
+        left: 6%;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #ffe3ae;
+        box-shadow: 0 0 8px 2px #d99740;
+        pointer-events: none;
+        opacity: 0;
+        animation: skyhive-glint 800ms ease-out;
+    }
+
+    #page-header.full_page #site-info::after {
+        top: 1em;
+        left: 92%;
+        animation-delay: 120ms;
+    }
+}
+
+@keyframes skyhive-glint {
+    0%, 100% { opacity: 0; }
+    35% { opacity: .95; }
+}
+
+#recent-posts .recent-post-item .article-title {
+    position: relative;
+    padding-inline-start: 16px;
+    transition: none;
+}
+
+#recent-posts .article-title::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: .7em;
+    width: 10px;
+    height: 2px;
+    background: #cc8c38;
+    transform: scaleX(var(--skyhive-line, 0));
+    transform-origin: left;
+}
+
+#recent-posts .article-title:is(:focus-visible, :active) {
+    --skyhive-line: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #recent-posts .recent-post-item:hover .article-title {
+        --skyhive-line: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #recent-posts .recent-post-item .article-title {
+        transform: translateX(calc(3px * var(--skyhive-line, 0)));
+        transition: transform 160ms ease-out, color 160ms ease-out;
+    }
+
+    #recent-posts .article-title::before {
+        transition: transform 160ms ease-out;
+    }
+}
+
+/* The home feed shares one surface, with a date column beside each entry. */
+#recent-posts .recent-post-items {
+    padding-inline: clamp(20px, 3vw, 40px);
+    background: var(--card-bg);
+    border-radius: 8px;
+}
+
+#recent-posts .recent-post-items > .recent-post-item {
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#recent-posts .recent-post-item + .recent-post-item {
+    border-top: 1px solid color-mix(in srgb, var(--font-color) 16%, transparent);
+}
+
+#recent-posts .recent-post-item > .recent-post-info.no-cover {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    grid-template-areas: "date category" ". title" ". excerpt";
+    gap: 4px 24px;
+    width: 100%;
+    padding: 24px 0;
+}
+
+#recent-posts .recent-post-info > .article-meta-wrap {
+    display: contents;
+}
+
+#recent-posts .post-meta-date {
+    grid-area: date;
+    font-variant-numeric: tabular-nums;
+}
+
+#recent-posts .article-meta:not(.tags) {
+    grid-area: category;
+}
+
+#recent-posts .article-meta-wrap :is(.tags, .article-meta-separator, .article-meta-label, .fa-calendar-alt, .fa-inbox) {
+    display: none;
+}
+
+#recent-posts .recent-post-info > .article-title {
+    grid-area: title;
+    margin-inline-start: -16px;
+}
+
+#recent-posts .recent-post-item .recent-post-info > .content {
+    grid-area: excerpt;
+    color: var(--font-color);
+    -webkit-line-clamp: 1;
+}
+
+@media (max-width: 768px) {
+    #recent-posts .recent-post-item > .recent-post-info.no-cover {
+        grid-template-columns: max-content minmax(0, 1fr);
+        grid-template-areas: "date category" "title title" "excerpt excerpt";
+        gap: 4px 12px;
+        padding-block: 20px;
+    }
+}
+
+/* Some older posts use h3 for their main sections. */
+#post #article-container > :not(h1, h2, h3, h4, h5, h6) + h2,
+#post #article-container:not(:has(> h1, > h2)) > :not(h1, h2, h3, h4, h5, h6) + h3 {
+    margin-block: clamp(24px, 3vw, 36px) 10px;
+}
+
+@media (min-width: 901px) {
+    #aside-content #card-toc .toc-content .toc-link.active {
+        position: relative;
+        color: var(--text-highlight-color);
+        background: color-mix(in srgb, #cc8c38 14%, var(--card-bg));
+    }
+
+    #card-toc .toc-link.active::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 1px;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #cc8c38;
+        transform: translateY(-50%);
+    }
+}
+
+#post #article-container .table-wrap {
+    overflow-x: auto;
+}
+
+#post #article-container .table-wrap > table {
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Let prose wrap at a readable length while short values keep their natural width. */
+#post #article-container .table-wrap :is(th, td) {
+    max-width: 32em;
+}
+
+@media (min-width: 901px) {
+    /* Reserve room for the nav so its scroll-direction changes cannot move the sidebar. */
+    #content-inner > #aside-content > .sticky_layout {
+        top: 70px;
+        transition: none;
+    }
 }

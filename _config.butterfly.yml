@@ -289,14 +289,14 @@ aside:
     category: true
   card_author:
     enable: true
-    description: 菜鸡运维一枚
+    description: 菜鸡运维一枚，现居杭州。<br>在家折腾 HomeLab，出门惦记槟城的榴莲。
     button:
       enable: true
       icon: fab fa-github
-      text: Follow Me
+      text: 去 GitHub 看我的项目
       link: https://github.com/skyhive
   card_announcement:
-    enable: true
+    enable: false
     content: 欢迎来到我的小站，这里会分享我的一些技术总结，以及生活日常~
   card_recent_post:
     enable: true
@@ -1026,7 +1026,7 @@ inject:
     - <link rel="stylesheet" href="/css/layout-overrides.css">
     # - <link rel="stylesheet" href="/xxx.css">
   bottom:
-    # - <script src="xxxx"></script>
+    - <script defer src="/js/site-statistics.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
@@ -1046,6 +1046,7 @@ CDN:
   custom_format: https://cdn.staticfile.net/${cdnjs_name}/${version}/${min_cdnjs_file}
 
   option:
+    main: /js/site-navigation.js
     # abcjs_basic_js:
     # activate_power_mode:
     # algolia_js:

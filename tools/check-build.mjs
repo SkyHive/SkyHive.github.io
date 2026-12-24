@@ -14,6 +14,8 @@ const required = [
   'search.json',
   'css/index.css',
   'js/main.js',
+  'js/site-navigation.js',
+  'js/site-statistics.js',
   'assets/charts/maps/world_cn.json',
   'assets/fontawesome/fontawesome-subset.css',
   'assets/fontawesome/manifest.json',
